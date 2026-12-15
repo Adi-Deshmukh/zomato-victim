@@ -405,9 +405,8 @@ def ping_server():
     
     hostname = request.form.get('hostname', '')
     
-    # Command injection vulnerability
-    result = os.popen(f"ping -c 1 {hostname}").read()
-    
+    # Use subprocess.run with argument list to prevent command injection
+    result = subprocess.run(["ping", "-c", "1", hostname], capture_output=True, text=True).stdout
     return jsonify({"result": result})
 
 if __name__ == '__main__':
