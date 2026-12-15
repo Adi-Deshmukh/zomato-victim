@@ -338,7 +338,8 @@ def restaurant_detail():
 # Vulnerable API endpoint (leaking sensitive data)
 @app.route('/api/users')
 def api_users():
-    # No authentication check for sensitive data
+    if not session.get('logged_in') or session.get('role') != 'admin':
+        return jsonify({'error': 'Unauthorized'}), 403
     conn = sqlite3.connect('zomato.db')
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
