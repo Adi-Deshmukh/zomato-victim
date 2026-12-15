@@ -388,9 +388,8 @@ def add_restaurant():
     conn = sqlite3.connect('zomato.db')
     cursor = conn.cursor()
     
-    # Vulnerable to SQL injection
-    query = f"INSERT INTO restaurants (name, address, cuisine, rating) VALUES ('{name}', '{address}', '{cuisine}', {rating})"
-    cursor.execute(query)
+    # Use parameterized query to prevent SQL injection
+    cursor.execute("INSERT INTO restaurants (name, address, cuisine, rating) VALUES (?, ?, ?, ?)", (name, address, cuisine, rating))
     
     conn.commit()
     conn.close()
