@@ -335,20 +335,6 @@ def restaurant_detail():
     
     return render_template('restaurant.html', restaurant=restaurant, reviews=reviews)
 
-# Vulnerable API endpoint (leaking sensitive data)
-@app.route('/api/users')
-def api_users():
-    # No authentication check for sensitive data
-    conn = sqlite3.connect('zomato.db')
-    conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
-    
-    cursor.execute("SELECT id, username, email, role FROM users")
-    users = [dict(row) for row in cursor.fetchall()]
-    
-    conn.close()
-    
-    return jsonify(users)
 
 # Order processing with CSRF vulnerability
 @app.route('/process_order', methods=['POST'])
