@@ -247,8 +247,8 @@ def search():
 # Admin routes (insufficient access control)
 @app.route('/admin')
 def admin_dashboard():
-    # Vulnerable: Only checks if logged in, not if admin
-    if not session.get('logged_in'):
+    # Check if logged in and has admin role
+    if not session.get('logged_in') or session.get('role') != 'admin':
         return redirect(url_for('login'))
     
     conn = sqlite3.connect('zomato.db')
