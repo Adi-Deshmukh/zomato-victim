@@ -293,7 +293,7 @@ def add_review():
     # Insert the review with unsanitized comment (XSS vulnerability)
     cursor.execute(
         "INSERT INTO reviews (restaurant_id, user_id, comment, rating, date) VALUES (?, ?, ?, ?, ?)",
-        (restaurant_id, session['user_id'], comment, rating, datetime.now().strftime('%Y-%m-%d'))
+        (restaurant_id, session['user_id'], comment, rating, datetime.now(timezone.utc).strftime('%Y-%m-%d'))
     )
     
     conn.commit()
