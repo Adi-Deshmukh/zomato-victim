@@ -168,7 +168,7 @@ def login():
             
             # Vulnerable cookie setting (no httpOnly flag)
             resp = make_response(redirect(url_for('dashboard')))
-            resp.set_cookie('user_auth', f"{username}:{user[0]}", max_age=3600)
+            resp.set_cookie('user_auth', f"{username}:{user[0]}", max_age=3600, httponly=True, secure=True)
             return resp
         else:
             error = 'Invalid credentials'
