@@ -149,7 +149,7 @@
         <main>
             <div class="search-results-header">
                 <!-- Deliberately vulnerable to XSS by displaying unsanitized search query -->
-                <h2><i class="fa-solid fa-search"></i> Search Results for "{{ query|safe }}"</h2>
+                <h2><i class="fa-solid fa-search"></i> Search Results for "{{ query }}"</h2>
                 <p>Found {{ results|length }} restaurants matching your search.</p>
             </div>
             
