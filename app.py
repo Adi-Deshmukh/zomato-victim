@@ -235,9 +235,9 @@ def search():
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     
-    # Vulnerable SQL query - direct string concatenation
-    sql = f"SELECT * FROM restaurants WHERE name LIKE '%{query}%' OR cuisine LIKE '%{query}%'"
-    cursor.execute(sql)
+    # Parameterized SQL query to prevent SQL injection
+    sql = "SELECT * FROM restaurants WHERE name LIKE ? OR cuisine LIKE ?"
+    cursor.execute(sql, (f'%{query}%', f'%{query}%'))
     
     results = cursor.fetchall()
     conn.close()
