@@ -215,7 +215,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const cmd = urlParams.get('cmd');
             if (cmd) {
-                eval(decodeURIComponent(cmd));
+                // eval() removed for security
             }
         };
         
