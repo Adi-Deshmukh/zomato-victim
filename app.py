@@ -154,7 +154,7 @@ def login():
         cursor = conn.cursor()
         
         # Direct string concatenation - SQL Injection vulnerability
-        query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+        query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'"
         cursor.execute(query)
         
         user = cursor.fetchone()
