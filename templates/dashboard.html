@@ -83,7 +83,7 @@
                                 <td>{{ review.restaurant_name }}</td>
                                 <td>{{ review.username }}</td>
                                 <!-- Deliberate XSS vulnerability: Using |safe to render unescaped user input -->
-                                <td>{{ review.comment|safe }}</td>
+                                <td>{{ review.comment }}</td>
                                 <td>
                                     <div class="rating">
                                         {% for i in range(review.rating) %}
