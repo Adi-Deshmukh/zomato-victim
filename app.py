@@ -409,5 +409,8 @@ def ping_server():
     result = subprocess.run(["ping", "-c", "1", hostname], capture_output=True, text=True).stdout
     return jsonify({"result": result})
 
+    sql = f"SELECT id, user_id, restaurant_id, items, total_price, status FROM orders WHERE user_id = {user_id}"
+    cursor.execute(sql)
+
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0')
