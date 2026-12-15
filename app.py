@@ -313,9 +313,8 @@ def restaurant_detail():
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     
-    # Vulnerable to SQL injection
-    query = f"SELECT * FROM restaurants WHERE id = {restaurant_id}"
-    cursor.execute(query)
+    # Fixed SQL injection using parameterized query
+    cursor.execute("SELECT * FROM restaurants WHERE id = ?", (restaurant_id,))
     restaurant = cursor.fetchone()
     
     if not restaurant:
