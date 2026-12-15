@@ -284,7 +284,7 @@ def add_review():
         return redirect(url_for('login'))
     
     restaurant_id = request.form['restaurant_id']
-    comment = request.form['comment']  # Unsanitized input
+    comment = escape(request.form['comment'])  # Sanitized input to prevent XSS
     rating = request.form['rating']
     
     conn = sqlite3.connect('zomato.db')
