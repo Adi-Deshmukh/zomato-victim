@@ -352,6 +352,7 @@ def api_users():
 
 # Order processing with CSRF vulnerability
 @app.route('/process_order', methods=['POST'])
+@csrf_required
 def process_order():
     if not session.get('logged_in'):
         return redirect(url_for('login'))
